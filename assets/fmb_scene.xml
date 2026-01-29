@@ -1,0 +1,143 @@
+<mujoco model="genchip_fmb_panda">
+  <compiler angle="radian" meshdir="." autolimits="true"/>
+  
+  <option timestep="0.002" iterations="50" solver="Newton" tolerance="1e-10">
+    <flag contact="enable" gravity="enable"/>
+  </option>
+  
+  <visual>
+    <headlight ambient="0.5 0.5 0.5"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+  </visual>
+  
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="512"/>
+    <texture name="texplane" type="2d" builtin="checker" rgb1="0.2 0.2 0.2" rgb2="0.3 0.3 0.3" width="512" height="512"/>
+    <material name="matplane" reflectance="0.3" texture="texplane" texrepeat="3 3" texuniform="true"/>
+    <material name="board_mat" rgba="0.7 0.5 0.3 1"/>
+    <material name="peg_mat" rgba="0.2 0.6 0.9 1"/>
+    <material name="robot_mat" rgba="0.95 0.95 0.95 1"/>
+  </asset>
+  
+  <worldbody>
+    <light directional="true" pos="0 0 3" dir="0 0 -1" diffuse="0.8 0.8 0.8"/>
+    <light directional="true" pos="1 1 3" dir="-0.5 -0.5 -1" diffuse="0.4 0.4 0.4"/>
+    
+    <geom name="floor" type="plane" size="2 2 0.05" material="matplane" condim="3" friction="1 0.005 0.0001"/>
+    
+    <!-- Franka Panda Robot -->
+    <body name="panda_base" pos="0 0 0">
+      <inertial pos="0 0 0" mass="0.629769" diaginertia="0.00315 0.00388 0.004285"/>
+      <geom type="cylinder" size="0.06 0.03" pos="0 0 0.015" material="robot_mat"/>
+      
+      <!-- Link 1 -->
+      <body name="panda_link1" pos="0 0 0.333">
+        <inertial pos="0.003875 0.002081 -0.04762" mass="4.970684" diaginertia="0.70337 0.70661 0.009117"/>
+        <joint name="panda_joint1" type="hinge" pos="0 0 0" axis="0 0 1" range="-2.8973 2.8973" damping="0.1" armature="0.1"/>
+        <geom type="cylinder" size="0.06 0.1" pos="0 0 -0.12" material="robot_mat"/>
+        
+        <!-- Link 2 -->
+        <body name="panda_link2" pos="0 0 0" quat="0.707107 -0.707107 0 0">
+          <inertial pos="-0.003141 -0.02872 0.003495" mass="0.646926" diaginertia="0.007962 0.02811 0.025995"/>
+          <joint name="panda_joint2" type="hinge" pos="0 0 0" axis="0 0 1" range="-1.7628 1.7628" damping="0.1" armature="0.1"/>
+          <geom type="cylinder" size="0.06 0.08" pos="0 0 0" material="robot_mat"/>
+          
+          <!-- Link 3 -->
+          <body name="panda_link3" pos="0 -0.316 0" quat="0.707107 0.707107 0 0">
+            <inertial pos="0.02796 0.03904 -0.06861" mass="3.228604" diaginertia="0.037242 0.036155 0.01083"/>
+            <joint name="panda_joint3" type="hinge" pos="0 0 0" axis="0 0 1" range="-2.8973 2.8973" damping="0.1" armature="0.1"/>
+            <geom type="cylinder" size="0.06 0.08" pos="0 0 -0.08" material="robot_mat"/>
+            
+            <!-- Link 4 -->
+            <body name="panda_link4" pos="0.0825 0 0" quat="0.707107 0.707107 0 0">
+              <inertial pos="-0.05718 0.05416 0.02419" mass="3.587895" diaginertia="0.025853 0.019552 0.028323"/>
+              <joint name="panda_joint4" type="hinge" pos="0 0 0" axis="0 0 1" range="-3.0718 -0.0698" damping="0.1" armature="0.1"/>
+              <geom type="cylinder" size="0.06 0.08" pos="0 0 0" material="robot_mat"/>
+              
+              <!-- Link 5 -->
+              <body name="panda_link5" pos="-0.0825 0.384 0" quat="0.707107 -0.707107 0 0">
+                <inertial pos="0.000008 0.06177 -0.001081" mass="1.225946" diaginertia="0.035549 0.029474 0.008627"/>
+                <joint name="panda_joint5" type="hinge" pos="0 0 0" axis="0 0 1" range="-2.8973 2.8973" damping="0.1" armature="0.1"/>
+                <geom type="cylinder" size="0.06 0.08" pos="0 0 -0.08" material="robot_mat"/>
+                
+                <!-- Link 6 -->
+                <body name="panda_link6" pos="0 0 0" quat="0.707107 0.707107 0 0">
+                  <inertial pos="0.05089 0.009456 0.02495" mass="1.666555" diaginertia="0.004822 0.009196 0.010027"/>
+                  <joint name="panda_joint6" type="hinge" pos="0 0 0" axis="0 0 1" range="-0.0175 3.7525" damping="0.1" armature="0.1"/>
+                  <geom type="cylinder" size="0.05 0.04" pos="0 0 0" material="robot_mat"/>
+                  
+                  <!-- Link 7 (wrist) -->
+                  <body name="panda_link7" pos="0.088 0 0" quat="0.707107 0.707107 0 0">
+                    <inertial pos="0.01016 0.01016 -0.09893" mass="0.735522" diaginertia="0.001252 0.001183 0.001126"/>
+                    <joint name="panda_joint7" type="hinge" pos="0 0 0" axis="0 0 1" range="-2.8973 2.8973" damping="0.1" armature="0.1"/>
+                    <geom type="cylinder" size="0.04 0.05" pos="0 0 -0.05" material="robot_mat"/>
+                    
+                    <!-- End-effector with force-torque sensor -->
+                    <body name="panda_ee" pos="0 0 0.107">
+                      <inertial pos="0 0 0" mass="0.1" diaginertia="0.001 0.001 0.001"/>
+                      <site name="ee_site" pos="0 0 0" size="0.01" rgba="1 0.5 0 0.5"/>
+                      <site name="ft_sensor_site" pos="0 0 0" size="0.005" rgba="1 0 0 1"/>
+                      
+                      <!-- Simple gripper fingers (parallel jaw) -->
+                      <body name="left_finger" pos="0 0.02 0.02">
+                        <geom type="box" size="0.01 0.005 0.02" rgba="0.3 0.3 0.3 1" mass="0.01"/>
+                      </body>
+                      <body name="right_finger" pos="0 -0.02 0.02">
+                        <geom type="box" size="0.01 0.005 0.02" rgba="0.3 0.3 0.3 1" mass="0.01"/>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    
+    <!-- FMB Insertion Board -->
+    <body name="fmb_board" pos="0.5 0 0.02">
+      <geom name="board_base" type="box" size="0.15 0.15 0.02" material="board_mat" mass="2.0" 
+            friction="0.8 0.005 0.0001" condim="4" solref="0.01 1" solimp="0.95 0.99 0.001"/>
+      
+      <!-- Circular hole (visualization only - actual hole is absence of collision) -->
+      <geom name="hole_circle_vis" type="cylinder" size="0.0128 0.025" pos="-0.08 0 0" 
+            rgba="0.1 0.1 0.1 0.5" contype="0" conaffinity="0"/>
+      
+      <!-- Hole walls (thin cylinders for collision) -->
+      <geom name="hole_wall_circle" type="cylinder" size="0.0128 0.022" pos="-0.08 0 0.002" 
+            rgba="0 0 0 0" friction="0.3 0.005 0.0001" condim="4" solref="0.01 1" solimp="0.95 0.99 0.001"/>
+    </body>
+    
+    <!-- Circular Peg (free-floating, graspable) -->
+    <body name="peg_circle" pos="0.42 0 0.05">
+      <freejoint name="peg_free"/>
+      <inertial pos="0 0 0" mass="0.05" diaginertia="0.00001 0.00001 0.00001"/>
+      <geom name="peg_geom" type="cylinder" size="0.012 0.015" material="peg_mat" 
+            friction="0.8 0.005 0.0001" condim="4" solref="0.01 1" solimp="0.95 0.99 0.001"/>
+      <site name="peg_top" pos="0 0 0.015" size="0.005" rgba="0 1 0 0.8"/>
+      <site name="peg_tip" pos="0 0 -0.015" size="0.005" rgba="1 0 0 0.8"/>
+    </body>
+  </worldbody>
+  
+  <sensor>
+    <!-- Force-torque sensor at wrist -->
+    <force name="ee_force" site="ft_sensor_site"/>
+    <torque name="ee_torque" site="ft_sensor_site"/>
+    
+    <!-- Additional sensors for debugging -->
+    <framepos name="ee_pos" objtype="site" objname="ee_site"/>
+    <framepos name="peg_pos" objtype="site" objname="peg_tip"/>
+  </sensor>
+  
+  <actuator>
+    <!-- Position actuators for each joint (low gains for compliance) -->
+    <position name="panda_act1" joint="panda_joint1" kp="100" kv="10" forcerange="-87 87"/>
+    <position name="panda_act2" joint="panda_joint2" kp="100" kv="10" forcerange="-87 87"/>
+    <position name="panda_act3" joint="panda_joint3" kp="100" kv="10" forcerange="-87 87"/>
+    <position name="panda_act4" joint="panda_joint4" kp="100" kv="10" forcerange="-87 87"/>
+    <position name="panda_act5" joint="panda_joint5" kp="100" kv="10" forcerange="-12 12"/>
+    <position name="panda_act6" joint="panda_joint6" kp="100" kv="10" forcerange="-12 12"/>
+    <position name="panda_act7" joint="panda_joint7" kp="100" kv="10" forcerange="-12 12"/>
+  </actuator>
+</mujoco>
